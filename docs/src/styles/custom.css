@@ -1,0 +1,132 @@
+/* h2 and h3 one step smaller than Starlight's defaults */
+:root {
+  --sl-text-h2: var(--sl-text-2xl); /* 24px, default 29px */
+  --sl-text-h3: var(--sl-text-xl); /* 20px, default 24px */
+}
+
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h2: var(--sl-text-3xl); /* 29px, default 35px */
+    --sl-text-h3: var(--sl-text-2xl); /* 24px, default 29px */
+  }
+}
+
+/* Muted cool-blue code colors, shared by inline code and code blocks */
+:root {
+  --code-bg: hsl(215 28% 20%);
+  --code-border: hsl(213 26% 30%);
+  --code-text: hsl(208 55% 82%);
+}
+
+:root[data-theme="light"] {
+  --code-bg: hsl(210 45% 95%);
+  --code-border: hsl(211 35% 85%);
+  --code-text: hsl(214 45% 32%);
+}
+
+/* Scrollbars in the same cool-blue palette, page and code blocks alike */
+:root {
+  --scrollbar-thumb: hsl(213 24% 34%);
+  --scrollbar-thumb-hover: hsl(212 28% 44%);
+}
+
+:root[data-theme="light"] {
+  --scrollbar-thumb: hsl(211 32% 78%);
+  --scrollbar-thumb-hover: hsl(212 34% 66%);
+}
+
+* {
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--scrollbar-thumb-hover) transparent;
+}
+
+.sl-markdown-content :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--code-border);
+  border-radius: 0.2rem;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-size: 0.875em;
+}
+
+/* Code blocks (Expressive Code). Starlight sets frame backgrounds per theme,
+   which beats expressiveCode.styleOverrides, so the CSS variables are
+   overridden here instead. Syntax colors stay from the theme. */
+.expressive-code {
+  --ec-brdRad: 0.2rem;
+  --ec-codeBg: var(--code-bg);
+  --ec-brdCol: var(--code-border);
+  --ec-frm-edBg: var(--code-bg);
+  --ec-frm-edActTabBg: var(--code-bg);
+  --ec-frm-trmBg: var(--code-bg);
+  --ec-frm-trmTtbBg: var(--code-bg);
+  --ec-frm-trmTtbBrdBtmCol: var(--code-border);
+  --ec-sbThumbCol: var(--scrollbar-thumb);
+  --ec-sbThumbHoverCol: var(--scrollbar-thumb-hover);
+}
+
+/* Previous / Next links at the bottom of each page: slightly more compact */
+.pagination-links a {
+  padding: 0.75rem 1rem;
+  font-size: var(--sl-text-sm);
+}
+
+.pagination-links .link-title {
+  font-size: var(--sl-text-xl);
+  color: var(--link-color);
+}
+
+.pagination-links svg {
+  font-size: 1.25rem;
+}
+
+/* Header: logo closer to the site title (default gap is --sl-nav-gap) */
+.site-title {
+  gap: 0.5rem;
+}
+
+/* Light theme accents follow the dark theme. Starlight's light accent is a
+   different hue (234 vs 224), and its derived colors point the other way:
+   accent text is bright blue, inverted text is black. Here the base scale
+   keeps the light theme's meaning (low = light, high = dark) on the dark
+   theme's hue, while the derived colors use a darker blue that holds up on
+   a white background. The leaf in the light logo (logo-light.svg) is
+   recolored to the same #6078DA. */
+:root[data-theme="light"] {
+  --sl-color-accent-low: hsl(224 88% 90%);
+  --sl-color-accent: hsl(224 100% 60%);
+  --sl-color-accent-high: hsl(224 80% 30%);
+
+  --sl-color-text-accent: #6078da;
+  --sl-color-text-invert: #fff; /* text on the accent: current sidebar page, buttons */
+  --sl-color-bg-accent: #6078da;
+}
+
+/* Text links: the accent's hue, darker for reading on white. The site title
+   and the current sidebar page also use --sl-color-text-accent, so links
+   get their own color instead of darkening that variable. In the dark theme
+   links stay on the accent (light blue). */
+:root {
+  --link-color: var(--sl-color-text-accent);
+}
+
+:root[data-theme="light"] {
+  --link-color: #3251a0;
+}
+
+:root[data-theme="light"] .sl-markdown-content a:not(:where(.not-content *)),
+:root[data-theme="light"]
+  :is(starlight-toc, mobile-starlight-toc)
+  a[aria-current="true"],
+:root[data-theme="light"] a[rel="me"] {
+  color: var(--link-color);
+}
+
+/* Social icons (GitHub): keep Starlight's hover color, which the rule above
+   would otherwise override, since Starlight's own styles sit in a layer */
+:root[data-theme="light"] a[rel="me"]:hover {
+  color: var(--sl-color-white);
+}
